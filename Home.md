@@ -14,3 +14,11 @@ Something like:
 30 06  *   *   0     pgbackrest --type=full --stanza=db backup
 30 06  *   *   1-6   pgbackrest --type=diff --stanza=db backup
 ```
+
+## Documentation
+
+### System diagram
+
+Diagram showing data flow in pgBackRest with different configurations.
+
+Issue reference: https://github.com/pgbackrest/pgbackrest/issues/218
