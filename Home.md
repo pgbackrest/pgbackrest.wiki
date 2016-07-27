@@ -22,3 +22,9 @@ Something like:
 Diagram showing data flow in pgBackRest with different configurations.
 
 Issue reference: https://github.com/pgbackrest/pgbackrest/issues/218
+
+## Regression Tests
+
+### Expect logs for threaded and full tests
+
+Generate the expect logs at least for command lines, conf files, and manifests where appropriate.  Need to know when tests or test parameters change.
