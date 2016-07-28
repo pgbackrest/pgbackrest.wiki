@@ -28,3 +28,7 @@ Issue reference: https://github.com/pgbackrest/pgbackrest/issues/218
 ### Expect logs for threaded and full tests
 
 Generate the expect logs at least for command lines, conf files, and manifests where appropriate.  Need to know when tests or test parameters change.
+
+### Run backupCompare() after online backups
+
+Currently this is only run for synthetic backups.
