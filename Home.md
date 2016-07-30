@@ -2,6 +2,10 @@
 
 ## Features
 
+### Error if database list or tablespace list changes during the backup
+
+Save the lists right before pg_start_backup and check after pg_stop_backup.  This is to prevent possible race conditions - but an audit of the create/drop code should be done to be sure this is a problem for create database.
+
 ### Check [repo]/temp and [repo]/backup are on same device
 
 The move from one location to the other should be atomic so make sure they are not stored on different devices.
