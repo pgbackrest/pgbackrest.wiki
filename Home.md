@@ -17,7 +17,7 @@ Something like:
 
 ### Exclude files from backup that would be deleted on restart anyway
 
-`pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.
+`pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.  Include `pg_dynshmem` in case that has not been committed when this feature is written.
 
 ## Documentation
 
