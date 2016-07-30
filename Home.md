@@ -15,6 +15,10 @@ Something like:
 30 06  *   *   1-6   pgbackrest --type=diff --stanza=db backup
 ```
 
+### Exclude files from backup that would be deleted on restart anyway
+
+`pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.
+
 ## Documentation
 
 ### System diagram
