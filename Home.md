@@ -10,6 +10,10 @@ Save the lists right before pg_start_backup and check after pg_stop_backup.  Thi
 
 The move from one location to the other should be atomic so make sure they are not stored on different devices.
 
+### Allow `temp-path` to be configured
+
+Currently this is always located in the repo but it should be able to be moved anywhere as long as it remains on the same device.
+
 ### Add crontab example to expiration documentation
 
 Something like:
