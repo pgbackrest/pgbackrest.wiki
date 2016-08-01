@@ -20,15 +20,6 @@ The move from one location to the other should be atomic so make sure they are n
 
 Currently this is always located in the repo but it should be able to be moved anywhere as long as it remains on the same device.
 
-### Add crontab example to expiration documentation
-
-Something like:
-```
-# m h  dom mon dow   command
-30 06  *   *   0     pgbackrest --type=full --stanza=db backup
-30 06  *   *   1-6   pgbackrest --type=diff --stanza=db backup
-```
-
 ### Exclude files from backup that would be deleted on restart anyway
 
 `pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.  Include `pg_dynshmem` in case that has not been committed when this feature is written.
