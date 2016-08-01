@@ -1,5 +1,11 @@
 # Backlog
 
+Github has a good facility for reporting issues but it doesn't work as well for feature requests, some of which might take time to implement or never get implemented at all. The result is a long list of issues which makes the pgBackRest project look as if it does not handle problems in a timely fashion, when in fact the vast majority of the issues are not bugs.
+
+Feature requests submitted on Github will be moved here (unless they can be satisfied immediately) and the feature issue will be closed, but a link will be preserved so comments can be added. This is not ideal but seems like the best compromise at this time.
+
+Bug reports will stay open on Github until they are addressed and will not appear on this page.
+
 ## Features
 
 ### Error if database list or tablespace list changes during the backup
@@ -274,14 +280,37 @@ Reference: https://github.com/pgbackrest/pgbackrest/issues/67
 
 Consider alternative storage methods like S3. Ideally there would be an option to store a certain number of backups (at least the last one) locally for fast restores, while using S3 for long-term storage.
 
+## Optimization & Refactoring
 
-## Documentation
+### Get Perl Critic to pass on stern
 
-### System diagram
+Reference: https://github.com/pgbackrest/pgbackrest/issues/174
 
-Reference: https://github.com/pgbackrest/pgbackrest/issues/218
+This may require some exceptions in the code, but they should be done on a case by case basis rather than excluding the entire policy.
 
-Diagram showing data flow in pgBackRest with different configurations.
+### Pass process id to remote in protocol layer instead of on command line
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/176
+
+This makes the remote command line static so it works better in secured environments that use ForceCommand or sudo (or both).
+
+### Verify command line passed to the remote
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/177
+
+Some ssh options like ForceCommand can modify the command line passed to the remote. Also pass the command line in the protocol layer to ensure no destructive changes were made.
+
+### Don't keep incr/diff files when the checksum matches
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/99
+
+If a file is recopied in incr/diff because of timestamp changes, there may still be cases where the file was actually not modified. Since we are doing checksums anyway, it's possible to check it against the previous file and create a reference when the checksums match.
+
+### Move File object creation to Config.pm
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/146
+
+File objects are created in a bunch of places but it's all basically the same code. Move this to a common function that looks like protocolGet().
 
 ## Regression Tests
 
@@ -292,3 +321,67 @@ Generate the expect logs at least for command lines, conf files, and manifests w
 ### Run backupCompare() after online backups
 
 Currently this is only run for synthetic backups.
+
+### Test to ensure recovery=none with backup_label replay before last checkpoint
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/168
+
+This is to make sure those types of restores are consistent.
+
+### Locking tests
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/126
+
+Low-level regression tests to be sure locking works as expected locally and remotely. This should include tests on NFS since this is a popular scenario.
+
+### Separate debug params onto separate lines
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/145
+
+Low-level regression tests to be sure locking works as expected locally and remotely. This should include tests on NFS since this is a popular scenario.
+
+### Allow test points to have different times
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/160
+
+Currently is is possible to have multiple test points but they must all have the same delay time. Make it so each test point can have its own delay.
+
+A perfect test case would be adding keep alive testing to restore. The RESTORE_START test should have delay 1 while the KEEP_ALIVE test should have delay 0.
+
+## Documentation
+
+### System diagram
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/218
+
+Diagram showing data flow in pgBackRest with different configurations.
+
+### Automatically write option allowed range into docs
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/52
+
+The debug params all end up on a single line so if one value changes it's tough to tell which one changed. Separate them out onto separate lines to aid debugging (even though this will add a lot of lines to the file.)
+
+### Automatically document options that can be passed multiple times
+
+Some options can be passed multiple times on the command line (or the config file) and this should be written into the reference guide automatically rather than being manually written per option.
+
+### Document ForceCommand & sudo method for security
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/178
+
+Backrest can be secured by using the backrest use on the database server and configuring sudo and ssh.
+
+    bf_backrest ALL = (postgres) NOPASSWD:/srv/pgbackrest/backrest-release-0.90/bin/pg_backrest
+
+    no-agent-forwarding,no-X11-forwarding,no-port-forwarding,command="sudo -u postgres /srv/pgbackrest/backrest-release-0.90/bin/pg_backrest ${SSH_ORIGINAL_COMMAND#* }" ssh-rsa
+
+This method should be included in the documentation.
+
+### Comparison of pgBackRest to other backup methods
+
+Suggested by [Michael Renner](https://github.com/terrorobe)
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/69
+
+Discuss how pgBackRest is different from other PostgreSQL backup solutions using this consul comparison as a model.
