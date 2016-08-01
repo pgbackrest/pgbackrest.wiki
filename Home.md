@@ -27,6 +27,12 @@ Something like:
 
 `pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.  Include `pg_dynshmem` in case that has not been committed when this feature is written.
 
+### More information using --output=text for info command
+
+Issue Reference: http://www.pgbackrest.org/backlog.html#features
+
+The text (default) info output should include everything (or nearly everything) that is in the JSON output nicely formatted for human consumption.
+
 ## Documentation
 
 ### System diagram
