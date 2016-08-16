@@ -277,6 +277,10 @@ Consider alternative storage methods like S3. Ideally there would be an option t
 
 ## Optimization & Refactoring
 
+### Update backup option constants and ordering
+
+The constant names don't match the string values, also fix alpha ordering wherever they are used.
+
 ### Get Perl Critic to pass on stern
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/174
