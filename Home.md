@@ -8,6 +8,10 @@ Bug reports will stay open on Github until they are addressed and will not appea
 
 ## Features
 
+### Require a full backup if a timeline switch is detected
+
+A timeline switch is a likely indication that a cluster has failed over.  Require a full backup in this case for safety.
+
 ### Error if database list or tablespace list changes during the backup
 
 Save the lists right before pg_start_backup and check after pg_stop_backup.  This is to prevent possible race conditions - but an audit of the create/drop code should be done to be sure this is a problem for create database.
