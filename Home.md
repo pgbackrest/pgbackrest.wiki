@@ -16,6 +16,10 @@ A timeline switch is a likely indication that a cluster has failed over.  Requir
 
 Save the lists right before pg_start_backup and check after pg_stop_backup.  This is to prevent possible race conditions - but an audit of the create/drop code should be done to be sure this is a problem for create database.
 
+### Warn when a restored backup will not be able to play forward past consistency
+
+If WAL has been expired or is missing then issue a warning.
+
 ### Check [repo]/temp and [repo]/backup are on same device
 
 The move from one location to the other should be atomic so make sure they are not stored on different devices.
