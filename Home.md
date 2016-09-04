@@ -32,6 +32,10 @@ Currently this is always located in the repo but it should be able to be moved a
 
 `pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.  Include `pg_dynshmem` in case that has not been committed when this feature is written.
 
+### Search out queue for WAL when not in repo and archive-async enabled
+
+WAL may not have made it to the repo but could still be used for recovery.
+
 ### More information using --output=text for info command
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/139
