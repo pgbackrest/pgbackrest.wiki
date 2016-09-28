@@ -18,6 +18,8 @@ Save the lists right before pg_start_backup and check after pg_stop_backup.  Thi
 
 ### Allow $PGDATA to be a symlink
 
+Reference: https://github.com/pgbackrest/pgbackrest/issues/246
+
 pgBackRest errors when $PGDATA is a symlink.  The workaround is to set `db-path` to the directory referenced by the symlink (and `data_directory` in postgresql.conf) but it would be nice if it were supported directly since some systems (CentOS/RHEL) depend on symlinks.
 
 ### Warn when a restored backup will not be able to play forward past consistency
