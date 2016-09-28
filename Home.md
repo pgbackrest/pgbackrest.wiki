@@ -16,6 +16,10 @@ A timeline switch is a likely indication that a cluster has failed over.  Requir
 
 Save the lists right before pg_start_backup and check after pg_stop_backup.  This is to prevent possible race conditions - but an audit of the create/drop code should be done to be sure this is a problem for create database.
 
+### Allow $PGDATA to be a symlink
+
+pgBackRest errors when $PGDATA is a symlink.  The workaround is to set `db-path` to the directory referenced by the symlink (and `data_directory` in postgresql.conf) but it would be nice if it were supported directly since some systems (CentOS/RHEL) depend on symlinks.
+
 ### Warn when a restored backup will not be able to play forward past consistency
 
 If WAL has been expired or is missing then issue a warning.
