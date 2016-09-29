@@ -8,6 +8,12 @@ Bug reports will stay open on Github until they are addressed and will not appea
 
 ## Features
 
+### Automatically pick a backup for time PITR
+
+Reference: https://github.com/pgbackrest/pgbackrest/issues/81
+
+If time PITR is being done it should be possible to automatically pick the best backup to use.
+
 ### Require a full backup if a timeline switch is detected
 
 A timeline switch is a likely indication that a cluster has failed over.  Require a full backup in this case for safety.
@@ -125,12 +131,6 @@ Suggested by [Michael Renner](https://github.com/terrorobe)
 Reference: https://github.com/pgbackrest/pgbackrest/issues/73
 
 Allow (or perhaps require) a repo-owner to allow pgBackRest to check permissions on the repository.
-
-### Automatically pick a backup for time PITR
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/81
-
-If time PITR is being done it should be possible to automatically pick the best backup to use.
 
 ### Async archiving with pg_receivexlog
 
