@@ -18,6 +18,10 @@ If time PITR is being done it should be possible to automatically pick the best 
 
 A timeline switch is a likely indication that a cluster has failed over.  Require a full backup in this case for safety.
 
+### Sync option for restore command
+
+The sync option is intended to speed the creation of new replicas, and especially to make upgrades faster.  Sync will checksum the files in the master database and then use only the files it needs from the master database while potentially pulling the rest from the backup.  Checksums would also be done on the destination but possibly allow timestamps to be used instead to really speed restore.
+
 ### Error if database list or tablespace list changes during the backup
 
 Save the lists right before pg_start_backup and check after pg_stop_backup.  This is to prevent possible race conditions - but an audit of the create/drop code should be done to be sure this is a problem for create database.
