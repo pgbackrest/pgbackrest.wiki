@@ -26,6 +26,10 @@ The sync option is intended to speed the creation of new replicas, and especiall
 
 Save the lists right before pg_start_backup and check after pg_stop_backup.  This is to prevent possible race conditions - but an audit of the create/drop code should be done to be sure this is a problem for create database.
 
+### If `pg_stop_backup()` times out still enter archive wait loop
+
+On systems with high WAL volume `pg_stop_backup()` may not return within `db-timeout` even though archiving really is happening.
+
 ### Allow $PGDATA to be a symlink
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/246
