@@ -52,10 +52,6 @@ Currently this is always located in the repo but it should be able to be moved a
 
 `pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.  Include `pg_dynshmem` in case that has not been committed when this feature is written.
 
-### Search out queue for WAL when not in repo and archive-async enabled
-
-WAL may not have made it to the repo but could still be used for recovery.
-
 ### More information using --output=text for info command
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/139
@@ -162,11 +158,11 @@ Getting one archive file at a time can be tedious if the cluster is very far beh
 
 Should be able to specify how may archive logs to prefetch.
 
-### Multi-processing for archive-get and archive-push
+### Multi-processing for archive-get
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/17
 
-Multi-processing would improved performance for these operations, especially archive-push. However, even very large systems have been working well with asynchronous archiving so this is not a big priority.
+Multi-processing would improved performance for archive-get.
 
 ### Add checksum-delta option
 
@@ -191,12 +187,6 @@ If an archive log is missing in the middle of an archive stream pgBackRest will 
 If an archive log is missing then check to see if the next one is present - if so return a hard error. This is tricky because there is a question of how long to wait. With parallel async push it's very possible that the WALs could arrive out of order.
 
 Here's a possible solution: pgBackRest on the database server knows the oldest WAL segment that is currently on the db server and not pushed. If this is reported to the backup server, then it can determine if a hole in the archive stream may be filled, or if it is a permanent condition.
-
-### Add configurable sleep to archiver process to reduce ssh connections
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/18
-
-The async archiver exits as soon as there are no files left to transfer. A configurable sleep would be good because it would reduce the number of SSH connections made to the remote.
 
 ### Preserve WAL timestamps
 
