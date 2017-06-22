@@ -40,10 +40,6 @@ pgBackRest errors when $PGDATA is a symlink.  The workaround is to set `db-path`
 
 If WAL has been expired or is missing then issue a warning.
 
-### Exclude files from backup that would be deleted on restart anyway
-
-`pg_xlog` is already excluded but use the `pg_basebackup` code as a guide to find more exclusions.  Include `pg_dynshmem` in case that has not been committed when this feature is written.
-
 ### More information using --output=text for info command
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/139
