@@ -273,12 +273,6 @@ Reference: https://github.com/pgbackrest/pgbackrest/issues/66
 
 Backup encryption is a good thing and might be required before users would be comfortable pushing to services such as S3.
 
-### Alternative storage methods (S3)
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/67
-
-Consider alternative storage methods like S3. Ideally there would be an option to store a certain number of backups (at least the last one) locally for fast restores, while using S3 for long-term storage.
-
 ## Optimization & Refactoring
 
 ### Update backup option constants and ordering
