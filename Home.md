@@ -52,12 +52,6 @@ Reference: https://github.com/pgbackrest/pgbackrest/issues/182
 
 If PostgreSQL crashes during a backup it may not be able to recover if the backup label is present. Copy and delete right after start_backup(). Stop backup will want to delete it so it might be necessary to copy it back or at least touch a file that PostgreSQL can delete. Check after the backup is complete to make sure it's really gone.
 
-### Abandon threads and go to processes
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/48
-
-Even with the thread refactor they are not reliable on all platforms. Processes would be more compatible across platforms and basic testing has shown there are no significant performance tradeoffs.
-
 ### Time-based retention
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/54
@@ -78,16 +72,6 @@ If pgBackRest is run without being fully-qualified locally it should also be don
 
 This option would allow the user to restore the link but none of the data at the destination. This would be useful for linked configuration files which are good to backup but not appropriate to restore in every situation, e.g. a standby that has its own custom config. Another example would be a link to the log directory from within $PGDATA.
 
-### Stanza add/update/remove
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/105
-
-Formalize this process and allow upgrades to new database versions:
-* Make sure that restore and expiration still work - perhaps new unit tests.
-* Add db-id param to restore and archive-get to specify a database.
-
-This should also make it easy to throw a stanza does not exist error.
-
 ### Add running state to info
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/104
@@ -107,14 +91,6 @@ Two improvements:
 Reference: https://github.com/pgbackrest/pgbackrest/issues/164
 
 Certain parameters like db-path and repo-path must be configured on both sides when the backup server is remote. It would be better if these parameters were pulled from the remote side so they aren't repeated.
-
-### Config file validation
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/134
-
-It's possible to have bogus settings in the configuration file since it is only checked for certain values:
-Detect options that are placed in the wrong sections.
-Detect options that do not exist.
 
 ### Add repo-owner option
 
@@ -247,12 +223,6 @@ There are some use cases where would be valuable to use relative paths. However 
 
 This would avoid strange effects for users who do not need this feature.
 
-### Verify PostgreSQL data file checksums during backup
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/101
-
-PostgreSQL >= 9.3 has the option to enable checksums on data files. pgBackRest should be able to test these checksums and report if it finds any issues. This could also be a stand-alone function.
-
 For extra credit, test the checksums in WAL.
 
 ### Database logging
@@ -263,17 +233,7 @@ Add the ability to log into a database - especially a centralized database. Incl
 
 This would make for easy querying and monitoring.
 
-### Encryption
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/66
-
-Backup encryption is a good thing and might be required before users would be comfortable pushing to services such as S3.
-
 ## Optimization & Refactoring
-
-### Update backup option constants and ordering
-
-The constant names don't match the string values, also fix alpha ordering wherever they are used.
 
 ### Get Perl Critic to pass on stern
 
@@ -306,10 +266,6 @@ Reference: https://github.com/pgbackrest/pgbackrest/issues/146
 File objects are created in a bunch of places but it's all basically the same code. Move this to a common function that looks like protocolGet().
 
 ## Regression Tests
-
-### Expect logs for threaded and full tests
-
-Generate the expect logs at least for command lines, conf files, and manifests where appropriate.  Need to know when tests or test parameters change.
 
 ### Run backupCompare() after online backups
 
