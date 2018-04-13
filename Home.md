@@ -26,10 +26,6 @@ The sync option is intended to speed the creation of new replicas, and especiall
 
 Save the lists right before pg_start_backup and check after pg_stop_backup.  This is to prevent possible race conditions - but an audit of the create/drop code should be done to be sure this is a problem for create database.
 
-### If `pg_stop_backup()` times out still enter archive wait loop
-
-On systems with high WAL volume `pg_stop_backup()` may not return within `db-timeout` even though archiving really is happening.
-
 ### Allow $PGDATA to be a symlink
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/246
@@ -39,12 +35,6 @@ pgBackRest errors when $PGDATA is a symlink.  The workaround is to set `db-path`
 ### Warn when a restored backup will not be able to play forward past consistency
 
 If WAL has been expired or is missing then issue a warning.
-
-### More information using --output=text for info command
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/139
-
-The text (default) info output should include everything (or nearly everything) that is in the JSON output nicely formatted for human consumption.
 
 ### Delete backup_label as soon as possible
 
@@ -62,29 +52,11 @@ The new option retention-period will be expressed in hours, days, weeks, months,
 
 As part of this feature, WAL should be expired as part of retention-period if nothing else is set. This will support installations that are using backrest only for archiving.
 
-### Only use fully-qualified paths remotely when used locally
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/151
-
-If pgBackRest is run without being fully-qualified locally it should also be done when running remotely. They might be in different paths but still on the search path. The remote-cmd option can still be used to set it explicitly.
-
-### Implement --link-only option
-
-This option would allow the user to restore the link but none of the data at the destination. This would be useful for linked configuration files which are good to backup but not appropriate to restore in every situation, e.g. a standby that has its own custom config. Another example would be a link to the log directory from within $PGDATA.
-
 ### Add running state to info
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/104
 
 Add running (true/false) to info based on the lock file.
-
-### Improve restore permissions
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/63
-
-Two improvements:
-* Make sure recovery.conf has same ownership/mode as base path
-* Make sure base path has original ownership/permissions.
 
 ### Pull options from remote when required
 
@@ -114,33 +86,11 @@ Reference: https://github.com/pgbackrest/pgbackrest/issues/125
 
 The `archive_mode=always` setting in 9.5 allows both the master and the standby to log to the same archive for redundancy. Currently pgBackRest will error if this mode is set because it is not supported.
 
-### Async archive-get with prefetch
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/16
-
-Getting one archive file at a time can be tedious if the cluster is very far behind. An async get with some sort of prefetch would speed the process a lot.
-
-Should be able to specify how may archive logs to prefetch.
-
-### Multi-processing for archive-get
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/17
-
-Multi-processing would improved performance for archive-get.
-
 ### Add checksum-delta option
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/28
 
 Checksums are calculated during the backup process, but the delta is still done during diff/incr backups. Add a new option checksum_delta (default n) that does the delta using checksums. Of course, if the timestamp or size has changed the checksum does not need to be calculated.
-
-### Set --log-level-console=info for interactive sessions
-
-Suggested by [Michael Renner](https://github.com/terrorobe)
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/72
-
-This would prevent surprises for new users who expect to see more output and think the process has locked up if it is not logging.
 
 ### Return hard error for holes in the the archive log
 
@@ -169,14 +119,6 @@ Allow user to indicate that a backup is locked and should be preserved until unl
 Reference: https://github.com/pgbackrest/pgbackrest/issues/59
 
 This would allow pgBackRest to detect when paths inside the repo have been renamed.
-
-### Allow pgbackrest.d directory to hold config snippets
-
-Suggested by [Michael Renner](https://github.com/terrorobe)
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/75
-
-This would allow easier configuration for CM software.
 
 ### Throttling
 
@@ -223,8 +165,6 @@ There are some use cases where would be valuable to use relative paths. However 
 
 This would avoid strange effects for users who do not need this feature.
 
-For extra credit, test the checksums in WAL.
-
 ### Database logging
 
 Reference: https://github.com/pgbackrest/pgbackrest/issues/116
@@ -234,12 +174,6 @@ Add the ability to log into a database - especially a centralized database. Incl
 This would make for easy querying and monitoring.
 
 ## Optimization & Refactoring
-
-### Get Perl Critic to pass on stern
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/174
-
-This may require some exceptions in the code, but they should be done on a case by case basis rather than excluding the entire policy.
 
 ### Pass process id to remote in protocol layer instead of on command line
 
@@ -276,26 +210,6 @@ Currently this is only run for synthetic backups.
 Reference: https://github.com/pgbackrest/pgbackrest/issues/168
 
 This is to make sure those types of restores are consistent.
-
-### Locking tests
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/126
-
-Low-level regression tests to be sure locking works as expected locally and remotely. This should include tests on NFS since this is a popular scenario.
-
-### Separate debug params onto separate lines
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/145
-
-Low-level regression tests to be sure locking works as expected locally and remotely. This should include tests on NFS since this is a popular scenario.
-
-### Allow test points to have different times
-
-Reference: https://github.com/pgbackrest/pgbackrest/issues/160
-
-Currently is is possible to have multiple test points but they must all have the same delay time. Make it so each test point can have its own delay.
-
-A perfect test case would be adding keep alive testing to restore. The RESTORE_START test should have delay 1 while the KEEP_ALIVE test should have delay 0.
 
 ## Documentation
 
